@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmospheric Pressure - Hydrostatic Derivation</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            opacity: 0.95;
+            font-size: 1.3em;
+            font-weight: 300;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 3px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 1.05em;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .content-section {
+            padding: 50px;
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin: 40px 0 25px 0;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            font-size: 1.7em;
+            margin: 30px 0 20px 0;
+        }
+        
+        .content-section h4 {
+            color: #333;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .content-section p {
+            margin: 18px 0;
+            text-align: justify;
+            font-size: 1.05em;
+            color: #333;
+        }
+        
+        .equation-block {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 6px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .equation-block p {
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .derivation-step {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .derivation-step h5 {
+            color: #856404;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        
+        .key-result {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 12px;
+            border: 4px solid #28a745;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+        
+        .key-result h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .note {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 6px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .note strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 6px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning strong {
+            color: #c92a2a;
+            font-size: 1.1em;
+        }
+        
+        .diagram-container {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .diagram-container canvas {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            background: white;
+        }
+        
+        .diagram-caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 1.05em;
+        }
+        
+        ul, ol {
+            margin: 20px 0 20px 40px;
+        }
+        
+        li {
+            margin: 12px 0;
+            font-size: 1.05em;
+        }
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 50px 0;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border-left: 6px solid #4caf50;
+        }
+        
+        .example-box h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .interactive-panel {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .interactive-panel h3 {
+            color: #6a1b9a;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.05em;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.05em;
+            transition: border 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result-display {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-size: 1.05em;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .result-value {
+            font-weight: 700;
+            color: #333;
+        }
+        
+        #pressureChart {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .app-embed {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .app-embed h3 {
+            color: #d84315;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .app-embed p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .embed-container {
+            position: relative;
+            width: 100%;
+            height: 800px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 3px solid #d84315;
+        }
+        
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d84315 0%, #f4511e 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05em;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(216, 67, 21, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hydrostatic Pressure</h1>
+            <p>The Weight of Fluids Above: Deriving P = ρgh</p>
+        </header>
+        
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#concept">Core Concept</a>
+            <a href="#derivation">Derivation</a>
+            <a href="#applications">Applications</a>
+            <a href="#atmosphere">Atmosphere</a>
+            <a href="#shm-app">SHM App</a>
+            <a href="#calculator">Calculator</a>
+        </nav>
+        
+        <div class="content-section">
+            <h2 id="intro">1. Introduction: What is Hydrostatic Pressure?</h2>
+            
+            <p><strong>Hydrostatic pressure</strong> is the pressure exerted by a fluid at rest due to the force of gravity acting on it. This fundamental concept explains why:</p>
+            
+            <ul>
+                <li>Your ears "pop" when diving deep underwater</li>
+                <li>Dams are built thicker at the bottom</li>
+                <li>Blood pressure is measured at heart level</li>
+                <li>Atmospheric pressure decreases with altitude</li>
+                <li>Deep ocean trenches have crushing pressures</li>
+            </ul>
+            
+            <p>The key insight is simple yet profound: <strong>pressure increases with depth because there is more fluid weight pressing down from above.</strong></p>
+            
+            <div class="note">
+                <strong>Historical Context:</strong> Blaise Pascal (1623-1662) was among the first to systematically study fluid pressure. His experiments demonstrated that pressure in a fluid acts equally in all directions and increases with depth—principles now known as Pascal's Law.
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="concept">2. The Fundamental Concept</h2>
+            
+            <h3>2.1 Pressure as Force per Unit Area</h3>
+            
+            <p>Pressure is defined as the force acting perpendicular to a surface per unit area:</p>
+            
+            <div class="equation-block">
+                <p><strong>Pressure Definition:</strong></p>
+                $$P = \frac{F}{A}$$
+                <p>where \(P\) is pressure (Pa or N/m²), \(F\) is force (N), and \(A\) is area (m²)</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>📊 Example: Walking on Snow</h4>
+                <p>A person with mass 70 kg stands on snow:</p>
+                <ul>
+                    <li><strong>Wearing shoes</strong> (contact area ≈ 300 cm² = 0.03 m²):<br>
+                    \(P = \frac{70 \times 9.81}{0.03} = 22,890\) Pa ≈ 23 kPa</li>
+                    <li><strong>Wearing snowshoes</strong> (contact area ≈ 2000 cm² = 0.2 m²):<br>
+                    \(P = \frac{70 \times 9.81}{0.2} = 3,434\) Pa ≈ 3.4 kPa</li>
+                </ul>
+                <p>The snowshoes distribute the weight over a larger area, reducing pressure by a factor of ~7, preventing sinking into soft snow.</p>
+            </div>
+            
+            <h3>2.2 Why Does Pressure Increase with Depth?</h3>
+            
+            <p>Consider a column of fluid in a container. At any depth, the pressure is caused by the <strong>weight of all the fluid above that point</strong>. The deeper you go, the more fluid there is above you, and therefore the greater the weight pressing down.</p>
+            
+            <div class="diagram-container">
+                <canvas id="pressureColumn" width="600" height="400"></canvas>
+                <p class="diagram-caption">Figure 1: Pressure increases linearly with depth in a uniform fluid</p>
+            </div>
+            
+            <div class="key-result">
+                <h4>💡 Key Insight:</h4>
+                <p>At a given depth \(h\), the pressure is due to the weight of the column of fluid directly above that point. The deeper the point, the taller the column, and thus the greater the pressure.</p>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="derivation">3. Mathematical Derivation of P = ρgh</h2>
+            
+            <h3>3.1 Setting Up the Problem</h3>
+            
+            <p>Consider a fluid of uniform density \(\rho\) (kg/m³) in a container. We want to find the pressure at depth \(h\) below the surface.</p>
+            
+            <div class="note">
+                <strong>Assumptions:</strong>
+                <ul>
+                    <li>The fluid is incompressible (density \(\rho\) is constant)</li>
+                    <li>The fluid is at rest (no flow, hydrostatic equilibrium)</li>
+                    <li>Gravity \(g\) is constant (valid for small height differences)</li>
+                </ul>
+            </div>
+            
+            <h3>3.2 Step-by-Step Derivation</h3>
+            
+            <div class="derivation-step">
+                <h5>Step 1: Identify the Fluid Column</h5>
+                <p>Imagine a cylindrical column of fluid extending from the surface (depth 0) down to depth \(h\). Let this cylinder have:</p>
+                <ul>
+                    <li>Cross-sectional area: \(A\) (m²)</li>
+                    <li>Height (depth): \(h\) (m)</li>
+                    <li>Volume: \(V = A \cdot h\) (m³)</li>
+                </ul>
+            </div>
+            
+            <div class="derivation-step">
+                <h5>Step 2: Calculate the Mass of the Fluid Column</h5>
+                <p>The mass \(m\) of the fluid in this column is given by:</p>
+                $$m = \rho V = \rho A h$$
+                <p>where \(\rho\) is the density of the fluid.</p>
+            </div>
+            
+            <div class="derivation-step">
+                <h5>Step 3: Calculate the Weight of the Fluid Column</h5>
+                <p>The weight \(W\) is the gravitational force on this mass:</p>
+                $$W = mg = (\rho A h) g = \rho g A h$$
+                <p>This weight acts downward on the base of the column.</p>
+            </div>
+            
+            <div class="derivation-step">
+                <h5>Step 4: Calculate the Pressure at Depth h</h5>
+                <p>Pressure is force per unit area. The weight \(W\) is distributed over the area \(A\) at the bottom:</p>
+                $$P = \frac{W}{A} = \frac{\rho g A h}{A}$$
+            </div>
+            
+            <div class="derivation-step">
+                <h5>Step 5: Simplify</h5>
+                <p>The area \(A\) cancels out:</p>
+                $$P = \rho g h$$
+            </div>
+            
+            <div class="key-result">
+                <h4>🎯 Hydrostatic Pressure Formula:</h4>
+                $$P = \rho g h$$
+                <p><strong>Where:</strong></p>
+                <ul>
+                    <li>\(P\) = pressure at depth \(h\) (Pa or N/m²)</li>
+                    <li>\(\rho\) = fluid density (kg/m³)</li>
+                    <li>\(g\) = gravitational acceleration (≈ 9.81 m/s²)</li>
+                    <li>\(h\) = depth below the surface (m)</li>
+                </ul>
+            </div>
+            
+            <div class="note">
+                <strong>Important:</strong> Notice that the area \(A\) cancels out! This means the pressure at a given depth depends only on the depth \(h\), the fluid density \(\rho\), and gravity \(g\)—not on the shape or width of the container.
+            </div>
+            
+            <h3>3.3 Total Pressure Including Atmospheric Pressure</h3>
+            
+            <p>The formula \(P = \rho g h\) gives the pressure due to the fluid column alone. However, at the surface of the fluid, there is already atmospheric pressure \(P_0\) (approximately 101,325 Pa at sea level).</p>
+            
+            <div class="equation-block">
+                <p><strong>Total Absolute Pressure:</strong></p>
+                $$P_{\text{total}} = P_0 + \rho g h$$
+                <p>where \(P_0\) is the atmospheric pressure at the surface.</p>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Gauge vs. Absolute Pressure:</strong>
+                <ul>
+                    <li><strong>Gauge pressure:</strong> \(P_{\text{gauge}} = \rho g h\) (pressure relative to atmospheric)</li>
+                    <li><strong>Absolute pressure:</strong> \(P_{\text{absolute}} = P_0 + \rho g h\) (total pressure including atmosphere)</li>
+                </ul>
+                <p>Many pressure gauges read gauge pressure (zero at atmospheric pressure), while absolute pressure includes atmospheric pressure.</p>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="applications">4. Applications and Examples</h2>
+            
+            <h3>4.1 Water Pressure in Swimming Pool</h3>
+            
+            <div class="example-box">
+                <h4>🏊 Example: Pressure at Bottom of Pool</h4>
+                <p><strong>Given:</strong> A swimming pool is 3 meters deep. Find the pressure at the bottom.</p>
+                <p><strong>Data:</strong></p>
+                <ul>
+                    <li>Depth: \(h = 3\) m</li>
+                    <li>Water density: \(\rho = 1000\) kg/m³</li>
+                    <li>Gravity: \(g = 9.81\) m/s²</li>
+                    <li>Atmospheric pressure: \(P_0 = 101,325\) Pa</li>
+                </ul>
+                <p><strong>Solution:</strong></p>
+                <p>Gauge pressure (due to water only):</p>
+                $$P_{\text{gauge}} = \rho g h = 1000 \times 9.81 \times 3 = 29,430 \text{ Pa} \approx 29.4 \text{ kPa}$$
+                <p>Total absolute pressure:</p>
+                $$P_{\text{total}} = 101,325 + 29,430 = 130,755 \text{ Pa} \approx 131 \text{ kPa}$$
+                <p><strong>Interpretation:</strong> The water column adds about 29% to atmospheric pressure at the pool bottom.</p>
+            </div>
+            
+            <h3>4.2 Mercury Barometer</h3>
+            
+            <div class="example-box">
+                <h4>🌡️ Example: Traditional Mercury Barometer</h4>
+                <p>A mercury barometer measures atmospheric pressure by balancing it against a column of mercury. At sea level, the mercury column is approximately 760 mm high.</p>
+                <p><strong>Verification:</strong></p>
+                <ul>
+                    <li>Mercury density: \(\rho = 13,534\) kg/m³</li>
+                    <li>Height: \(h = 0.760\) m</li>
+                </ul>
+                $$P = \rho g h = 13,534 \times 9.81 \times 0.760 = 100,904 \text{ Pa} \approx 101 \text{ kPa}$$
+                <p>This matches standard atmospheric pressure (1 atm = 101,325 Pa)!</p>
+                <p><strong>Why mercury?</strong> Its high density means a manageable column height. Using water would require a column over 10 meters tall!</p>
+            </div>
+            
+            <h3>4.3 Pressure at Different Depths</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Location</th>
+                        <th>Depth (m)</th>
+                        <th>Pressure (kPa)</th>
+                        <th>Pressure (atm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sea Level Surface</td>
+                        <td>0</td>
+                        <td>101</td>
+                        <td>1.0</td>
+                    </tr>
+                    <tr>
+                        <td>Recreational Diving</td>
+                        <td>10</td>
+                        <td>199</td>
+                        <td>2.0</td>
+                    </tr>
+                    <tr>
+                        <td>Scuba Limit</td>
+                        <td>40</td>
+                        <td>493</td>
+                        <td>5.0</td>
+                    </tr>
+                    <tr>
+                        <td>Submarine Depth</td>
+                        <td>300</td>
+                        <td>3,044</td>
+                        <td>30.0</td>
+                    </tr>
+                    <tr>
+                        <td>Titanic Wreck</td>
+                        <td>3,800</td>
+                        <td>37,420</td>
+                        <td>370</td>
+                    </tr>
+                    <tr>
+                        <td>Mariana Trench</td>
+                        <td>11,000</td>
+                        <td>108,000</td>
+                        <td>1,070</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="atmosphere">5. Atmospheric Pressure and Altitude</h2>
+            
+            <h3>5.1 Why Doesn't P = ρgh Work Directly for the Atmosphere?</h3>
+            
+            <p>For liquids (water, mercury, oil), the density \(\rho\) is approximately constant with depth because liquids are nearly incompressible. However, for gases like air, <strong>density decreases with altitude</strong> due to:</p>
+            
+            <ol>
+                <li><strong>Compressibility:</strong> Gas pressure decreases with altitude, so gas density also decreases</li>
+                <li><strong>Temperature variation:</strong> Temperature changes with altitude affect density</li>
+                <li><strong>Gravitational variation:</strong> Although small, \(g\) varies slightly with altitude</li>
+            </ol>
+            
+            <h3>5.2 Barometric Formula (Exponential Atmosphere)</h3>
+            
+            <p>For an isothermal atmosphere (constant temperature), pressure decreases exponentially with altitude:</p>
+            
+            <div class="equation-block">
+                <p><strong>Barometric Formula:</strong></p>
+                $$P(h) = P_0 e^{-\frac{Mgh}{RT}}$$
+                <p><strong>Where:</strong></p>
+                <ul>
+                    <li>\(P(h)\) = pressure at altitude \(h\)</li>
+                    <li>\(P_0\) = sea level pressure (101,325 Pa)</li>
+                    <li>\(M\) = molar mass of air (≈ 0.029 kg/mol)</li>
+                    <li>\(g\) = gravity (9.81 m/s²)</li>
+                    <li>\(R\) = gas constant (8.314 J/(mol·K))</li>
+                    <li>\(T\) = temperature (K)</li>
+                </ul>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="shm-app">6. Related Application: SHM in U-Tube Manometers</h2>
+            
+            <div class="app-embed">
+                <h3>🌊 Damped Harmonic Motion in Manometers</h3>
+                <p>U-tube manometers demonstrate both hydrostatic pressure principles and simple harmonic motion. When a liquid column is disturbed, it oscillates with damping due to viscous friction. The interactive application below allows you to analyze this damped oscillation using the logarithmic decrement method.</p>
+                
+                <p><strong>Connection to Hydrostatic Pressure:</strong> The restoring force in a U-tube comes from the pressure difference \(\Delta P = \rho g (2x)\), where \(x\) is the displacement. This creates oscillations that can be analyzed to determine damping properties.</p>
+                
+                <a href="https://shm-manometer.vercel.app/" target="_blank" class="link-button">🔗 Open in New Tab</a>
+                
+                <div class="embed-container">
+                    <iframe src="https://shm-manometer.vercel.app/" 
+                            title="SHM Manometer Application"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="calculator">7. Interactive Pressure Calculator</h2>
+            
+            <div class="interactive-panel">
+                <h3>🧮 Hydrostatic Pressure Calculator</h3>
+                <p>Calculate pressure at any depth in various fluids:</p>
+                
+                <div class="input-group">
+                    <label>Select Fluid:</label>
+                    <select id="fluidSelect" onchange="updateDensity()" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1.05em;">
+                        <option value="1000">Water (1000 kg/m³)</option>
+                        <option value="1025">Seawater (1025 kg/m³)</option>
+                        <option value="13534">Mercury (13534 kg/m³)</option>
+                        <option value="800">Gasoline (800 kg/m³)</option>
+                        <option value="920">Olive Oil (920 kg/m³)</option>
+                        <option value="1.225">Air at sea level (1.225 kg/m³)</option>
+                        <option value="custom">Custom...</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Fluid Density ρ (kg/m³):</label>
+                    <input type="number" id="density" value="1000" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label>Depth h (m):</label>
+                    <input type="number" id="depth" value="10" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label>Gravitational Acceleration g (m/s²):</label>
+                    <input type="number" id="gravity" value="9.81" step="0.01">
+                </div>
+                
+                <div class="input-group">
+                    <label>Surface Pressure P₀ (Pa):</label>
+                    <input type="number" id="surfacePressure" value="101325" step="1">
+                </div>
+                
+                <button class="btn" onclick="calculatePressure()">Calculate Pressure</button>
+                
+                <div id="resultsDisplay" style="display: none;">
+                    <h4 style="margin-top: 30px; color: #667eea;">Results:</h4>
+                    <div class="result-display">
+                        <div class="result-item">
+                            <span class="result-label">Gauge Pressure (ρgh):</span>
+                            <span class="result-value" id="gaugePressure">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Absolute Pressure (P₀ + ρgh):</span>
+                            <span class="result-value" id="absolutePressure">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Pressure in kPa:</span>
+                            <span class="result-value" id="pressureKPa">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Pressure in atm:</span>
+                            <span class="result-value" id="pressureAtm">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Pressure in bar:</span>
+                            <span class="result-value" id="pressureBar">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Pressure in psi:</span>
+                            <span class="result-value" id="pressurePsi">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Force on 1 m² surface:</span>
+                            <span class="result-value" id="forceArea">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="pressureChart"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Draw pressure column diagram
+        function drawPressureColumn() {
+            const canvas = document.getElementById('pressureColumn');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw container
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(150, 50, 300, 300);
+            
+            // Draw fluid with gradient
+            const gradient = ctx.createLinearGradient(150, 50, 150, 350);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.3)');
+            gradient.addColorStop(1, 'rgba(102, 126, 234, 0.8)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(150, 50, 300, 300);
+            
+            // Draw surface
+            ctx.strokeStyle = '#2196f3';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(100, 50);
+            ctx.lineTo(500, 50);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw depth lines and labels
+            const depths = [0, 100, 200, 300];
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#333';
+            ctx.textAlign = 'right';
+            
+            depths.forEach((d, i) => {
+                const y = 50 + d;
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(130, y);
+                ctx.lineTo(470, y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillText(`h = ${d/100} m`, 120, y + 5);
+            });
+            
+            // Draw pressure arrows
+            const arrowLengths = [30, 60, 90, 120];
+            ctx.strokeStyle = '#f44336';
+            ctx.fillStyle = '#f44336';
+            ctx.lineWidth = 2;
+            
+            depths.forEach((d, i) => {
+                const y = 50 + d;
+                const arrowEnd = 480 + arrowLengths[i];
+                
+                // Arrow line
+                ctx.beginPath();
+                ctx.moveTo(470, y);
+                ctx.lineTo(arrowEnd, y);
+                ctx.stroke();
+                
+                // Arrowhead
+                ctx.beginPath();
+                ctx.moveTo(arrowEnd, y);
+                ctx.lineTo(arrowEnd - 10, y - 5);
+                ctx.lineTo(arrowEnd - 10, y + 5);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Pressure label
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`P = ${i}ρgh`, arrowEnd + 5, y + 5);
+            });
+            
+            // Labels
+            ctx.font = 'bold 16px Arial';
+            ctx.fillStyle = '#667eea';
+            ctx.textAlign = 'center';
+            ctx.fillText('Surface (P₀)', 300, 35);
+            ctx.fillText('Increasing Pressure →', 550, 200);
+            
+            // Depth arrow
+            ctx.strokeStyle = '#4caf50';
+            ctx.fillStyle = '#4caf50';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(100, 80);
+            ctx.lineTo(100, 320);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(100, 320);
+            ctx.lineTo(95, 310);
+            ctx.lineTo(105, 310);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.save();
+            ctx.translate(70, 200);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Depth (h)', 0, 0);
+            ctx.restore();
+        }
+        
+        // Update density when fluid is selected
+        function updateDensity() {
+            const select = document.getElementById('fluidSelect');
+            const densityInput = document.getElementById('density');
+            
+            if (select.value !== 'custom') {
+                densityInput.value = select.value;
+                densityInput.disabled = true;
+            } else {
+                densityInput.disabled = false;
+                densityInput.focus();
+            }
+        }
+        
+        // Calculate pressure
+        function calculatePressure() {
+            const rho = parseFloat(document.getElementById('density').value);
+            const h = parseFloat(document.getElementById('depth').value);
+            const g = parseFloat(document.getElementById('gravity').value);
+            const P0 = parseFloat(document.getElementById('surfacePressure').value);
+            
+            if (isNaN(rho) || isNaN(h) || isNaN(g) || isNaN(P0)) {
+                alert('Please enter valid numerical values');
+                return;
+            }
+            
+            // Calculate pressures
+            const gaugePressure = rho * g * h;
+            const absolutePressure = P0 + gaugePressure;
+            
+            // Convert to different units
+            const kPa = absolutePressure / 1000;
+            const atm = absolutePressure / 101325;
+            const bar = absolutePressure / 100000;
+            const psi = absolutePressure / 6894.76;
+            const force = absolutePressure; // Force on 1 m²
+            
+            // Display results
+            document.getElementById('gaugePressure').textContent = gaugePressure.toFixed(2) + ' Pa';
+            document.getElementById('absolutePressure').textContent = absolutePressure.toFixed(2) + ' Pa';
+            document.getElementById('pressureKPa').textContent = kPa.toFixed(2) + ' kPa';
+            document.getElementById('pressureAtm').textContent = atm.toFixed(3) + ' atm';
+            document.getElementById('pressureBar').textContent = bar.toFixed(3) + ' bar';
+            document.getElementById('pressurePsi').textContent = psi.toFixed(2) + ' psi';
+            document.getElementById('forceArea').textContent = force.toFixed(0) + ' N';
+            
+            document.getElementById('resultsDisplay').style.display = 'block';
+            
+            // Plot pressure vs depth
+            plotPressureDepth(rho, g, P0, h);
+        }
+        
+        // Plot pressure vs depth
+        function plotPressureDepth(rho, g, P0, maxDepth) {
+            const depths = [];
+            const gaugePressures = [];
+            const absolutePressures = [];
+            
+            const steps = 50;
+            for (let i = 0; i <= steps; i++) {
+                const h = (maxDepth * i) / steps;
+                depths.push(h);
+                gaugePressures.push((rho * g * h) / 1000); // Convert to kPa
+                absolutePressures.push((P0 + rho * g * h) / 1000); // Convert to kPa
+            }
+            
+            const trace1 = {
+                x: depths,
+                y: gaugePressures,
+                mode: 'lines',
+                name: 'Gauge Pressure (ρgh)',
+                line: {
+                    color: '#667eea',
+                    width: 3
+                }
+            };
+            
+            const trace2 = {
+                x: depths,
+                y: absolutePressures,
+                mode: 'lines',
+                name: 'Absolute Pressure (P₀ + ρgh)',
+                line: {
+                    color: '#f5576c',
+                    width: 3
+                }
+            };
+            
+            const layout = {
+                title: {
+                    text: 'Pressure vs Depth',
+                    font: { size: 18, color: '#333' }
+                },
+                xaxis: {
+                    title: 'Depth (m)',
+                    gridcolor: '#e0e0e0'
+                },
+                yaxis: {
+                    title: 'Pressure (kPa)',
+                    gridcolor: '#e0e0e0'
+                },
+                showlegend: true,
+                hovermode: 'closest',
+                plot_bgcolor: 'white',
+                paper_bgcolor: '#f3e5f5'
+            };
+            
+            Plotly.newPlot('pressureChart', [trace1, trace2], layout);
+        }
+        
+        // Initialize
+        window.onload = function() {
+            drawPressureColumn();
+            updateDensity();
+        };
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
